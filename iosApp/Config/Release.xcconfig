@@ -1,0 +1,7 @@
+#include "Base.xcconfig"
+
+PRODUCT_BUNDLE_IDENTIFIER = com.offshoot.app
+APP_DISPLAY_NAME = Offshoot
+ENVIRONMENT_NAME = Release
+API_BASE_URL = https:/$()/api.offshoot.example
+IS_DEBUG_BUILD = NO

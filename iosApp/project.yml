@@ -1,0 +1,60 @@
+name: Offshoot
+options:
+  bundleIdPrefix: com.offshoot
+  deploymentTarget:
+    iOS: "26.0"
+  xcodeVersion: "26.0"
+
+configs:
+  Debug: debug
+  Release: release
+
+configFiles:
+  Debug: Config/Debug.xcconfig
+  Release: Config/Release.xcconfig
+
+targets:
+  Offshoot:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    settings:
+      base:
+        INFOPLIST_FILE: Sources/Resources/Info.plist
+        SWIFT_VERSION: "6.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        "EXCLUDED_ARCHS[sdk=iphonesimulator*]": x86_64
+        FRAMEWORK_SEARCH_PATHS:
+          - "$(inherited)"
+          - "$(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"
+        OTHER_LDFLAGS:
+          - "$(inherited)"
+          - "-framework"
+          - "Shared"
+    preBuildScripts:
+      - name: Compile Shared KMP Framework
+        basedOnDependencyAnalysis: false
+        script: |
+          set -euo pipefail
+          if [ "YES" = "${OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED:-NO}" ]; then
+            echo "Skipping Gradle build task invocation due to OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED."
+            exit 0
+          fi
+          export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:/opt/homebrew/bin:$PATH"
+          cd "$SRCROOT/.."
+          GRADLE_BIN="./gradlew"
+          if [ ! -x "$GRADLE_BIN" ]; then
+            GRADLE_BIN="gradle"
+          fi
+          "$GRADLE_BIN" :shared:embedAndSignAppleFrameworkForXcode
+schemes:
+  Offshoot:
+    build:
+      targets:
+        Offshoot: all
+    run:
+      config: Debug
+    archive:
+      config: Release
