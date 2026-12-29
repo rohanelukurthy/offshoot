@@ -23,6 +23,10 @@ Reach an implementation-ready specification for **Offshoot v1**—a warm, senior
 - [Research: Swappable Auth & Analytics Providers for KMP + TestFlight](decisions/research-auth-and-analytics-providers.md): Supabase (`supabase-kt`) + TelemetryDeck/PostHog give clean KMP ergonomics; External TestFlight & App Store require Sign in with Apple (4.8) and in-app Account Deletion (5.1.1(v)) (see [full report](../research/auth-and-analytics-providers.md)).
 - [Decide: Visual Design System & Senior-Friendly Aesthetic](decisions/decide-visual-design-system.md): **Quiet Conservatory** palette + **Botanical Editorial** typography (`New York`/`Newsreader` serif titles + native sans body) + **Classic Tapered Pot & Tall Vine** monochrome watermark + monochrome 3-tab bar (`Garden` | `Snap` | `Settings`) + automatic OS accessibility & optional **`Comfort View`** toggle.
 
+## Active Epics
+
+- [Epic 01: Quiet Conservatory Theme, My Garden & Growth Timeline](../specs/epic-01-garden-and-timeline.md) — Ready for TestFlight Build #1 (local-first; login deferred to next build). Tracked in GitHub Issues (`#1`–`#4`).
+
 ## Active Decision Queue
 
 Open decision, prototype, and research notes live in [docs/product/decisions/](decisions/). Resolve unblocked items one at a time; once settled, record a one-line gist under **Decisions So Far** above.
