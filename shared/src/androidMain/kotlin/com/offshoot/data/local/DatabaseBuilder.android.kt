@@ -14,5 +14,6 @@ fun createAndroidDatabase(context: Context): OffshootDatabase {
             name = dbFile.absolutePath,
         ).setDriver(BundledSQLiteDriver())
         .setQueryCoroutineContext(Dispatchers.IO)
+        .fallbackToDestructiveMigration(dropAllTables = true)
         .build()
 }

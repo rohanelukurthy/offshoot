@@ -2,7 +2,7 @@ package com.offshoot.android.ui
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Checklist
+import androidx.compose.material.icons.outlined.Park
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -19,12 +19,12 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.offshoot.android.ui.items.ItemsScreen
+import com.offshoot.android.ui.garden.GardenScreen
 import com.offshoot.android.ui.settings.SettingsScreen
 import kotlinx.serialization.Serializable
 
 @Serializable
-data object ItemsRoute
+data object GardenRoute
 
 @Serializable
 data object SettingsRoute
@@ -37,7 +37,7 @@ private data class TopLevelDestination<T : Any>(
 
 private val topLevelDestinations =
     listOf(
-        TopLevelDestination("Items", ItemsRoute, Icons.Outlined.Checklist),
+        TopLevelDestination("Garden", GardenRoute, Icons.Outlined.Park),
         TopLevelDestination("Settings", SettingsRoute, Icons.Outlined.Settings),
     )
 
@@ -72,10 +72,10 @@ fun OffshootApp() {
     ) { innerPadding ->
         NavHost(
             navController = navController,
-            startDestination = ItemsRoute,
+            startDestination = GardenRoute,
             modifier = Modifier.padding(innerPadding),
         ) {
-            composable<ItemsRoute> { ItemsScreen() }
+            composable<GardenRoute> { GardenScreen() }
             composable<SettingsRoute> { SettingsScreen() }
         }
     }

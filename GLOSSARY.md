@@ -9,7 +9,7 @@ A named physical area where a user keeps one or more plantings, such as a living
 _Avoid_: Folder, group, room, zone
 
 **Planting**:
-A single tracked plant, flower bed, or green corner observed from a consistent vantage point over time. Each planting has a **Kind** (`Pot`, `Patch`, or `Corner`) used for friendly UI labels and icons, without changing its underlying identity.
+A single tracked plant, flower bed, or green corner observed from a consistent vantage point over time. Each planting has an **Arrangement Style** (`Pot`, `Patch`, or `Corner`) used for friendly UI labels and icons, without changing its underlying identity.
 _Avoid_: Scene, spot, subject, item, entry
 
 **Snapshot**:

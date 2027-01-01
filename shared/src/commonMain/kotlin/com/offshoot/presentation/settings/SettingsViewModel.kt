@@ -2,6 +2,8 @@ package com.offshoot.presentation.settings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.offshoot.analytics.AnalyticsTracker
+import com.offshoot.analytics.trackComfortViewToggled
 import com.offshoot.config.AppConfig
 import com.offshoot.data.local.SettingsRepository
 import kotlinx.coroutines.flow.SharingStarted
@@ -11,7 +13,8 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 data class SettingsUiState(
-    val showCompletedItems: Boolean = true,
+    val comfortViewEnabled: Boolean = false,
+    val saveToPhotosEnabled: Boolean = false,
     val environmentName: String = "",
     val apiBaseUrl: String = "",
     val isDebug: Boolean = false,
@@ -19,6 +22,7 @@ data class SettingsUiState(
 
 class SettingsViewModel(
     private val settingsRepository: SettingsRepository,
+    private val analyticsTracker: AnalyticsTracker,
     private val appConfig: AppConfig,
 ) : ViewModel() {
     val uiState: StateFlow<SettingsUiState> =
@@ -26,7 +30,8 @@ class SettingsViewModel(
             .observeSettings()
             .map { settings ->
                 SettingsUiState(
-                    showCompletedItems = settings.showCompletedItems,
+                    comfortViewEnabled = settings.comfortViewEnabled,
+                    saveToPhotosEnabled = settings.saveToPhotosEnabled,
                     environmentName = appConfig.environmentName,
                     apiBaseUrl = appConfig.apiBaseUrl,
                     isDebug = appConfig.isDebug,
@@ -42,9 +47,16 @@ class SettingsViewModel(
                     ),
             )
 
-    fun setShowCompletedItems(enabled: Boolean) {
+    fun setComfortViewEnabled(enabled: Boolean) {
         viewModelScope.launch {
-            settingsRepository.setShowCompletedItems(enabled)
+            settingsRepository.setComfortViewEnabled(enabled)
+            analyticsTracker.trackComfortViewToggled(enabled)
+        }
+    }
+
+    fun setSaveToPhotosEnabled(enabled: Boolean) {
+        viewModelScope.launch {
+            settingsRepository.setSaveToPhotosEnabled(enabled)
         }
     }
 }

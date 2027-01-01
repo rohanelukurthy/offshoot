@@ -41,29 +41,56 @@ fun SettingsScreen(viewModel: SettingsViewModel = koinViewModel()) {
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Card(modifier = Modifier.fillMaxWidth()) {
-                Row(
+                Column(
                     modifier =
                         Modifier
                             .fillMaxWidth()
                             .padding(16.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = "Show completed items",
-                            style = MaterialTheme.typography.titleMedium,
-                        )
-                        Text(
-                            text = "Persisted via KMP DataStore",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "Comfort View",
+                                style = MaterialTheme.typography.titleMedium,
+                            )
+                            Text(
+                                text = "Larger text, stronger borders, and solid surfaces",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        Switch(
+                            checked = state.comfortViewEnabled,
+                            onCheckedChange = viewModel::setComfortViewEnabled,
                         )
                     }
-                    Switch(
-                        checked = state.showCompletedItems,
-                        onCheckedChange = viewModel::setShowCompletedItems,
-                    )
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "Also save to Photos",
+                                style = MaterialTheme.typography.titleMedium,
+                            )
+                            Text(
+                                text = "Keep a copy of new snapshots in your device gallery",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        Switch(
+                            checked = state.saveToPhotosEnabled,
+                            onCheckedChange = viewModel::setSaveToPhotosEnabled,
+                        )
+                    }
                 }
             }
 

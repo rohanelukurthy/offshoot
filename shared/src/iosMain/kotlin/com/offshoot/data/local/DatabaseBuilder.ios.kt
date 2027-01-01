@@ -15,6 +15,7 @@ fun createIosDatabase(): OffshootDatabase {
         .databaseBuilder<OffshootDatabase>(name = dbPath)
         .setDriver(BundledSQLiteDriver())
         .setQueryCoroutineContext(Dispatchers.IO)
+        .fallbackToDestructiveMigration(dropAllTables = true)
         .build()
 }
 
