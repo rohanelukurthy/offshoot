@@ -12,7 +12,7 @@ import androidx.room3.PrimaryKey
 import androidx.room3.Query
 import androidx.room3.RoomDatabase
 import androidx.room3.RoomDatabaseConstructor
-import com.offshoot.domain.model.PlantingKind
+import com.offshoot.domain.model.ArrangementStyle
 import kotlinx.coroutines.flow.Flow
 
 const val OFFSHOOT_DB_NAME = "offshoot.db"
@@ -43,7 +43,7 @@ data class PlantingEntity(
     @PrimaryKey val id: String,
     val spaceId: String,
     val name: String,
-    val kind: PlantingKind,
+    val arrangementStyle: ArrangementStyle,
     val speciesLabel: String?,
     val createdAt: Long,
     val updatedAt: Long,

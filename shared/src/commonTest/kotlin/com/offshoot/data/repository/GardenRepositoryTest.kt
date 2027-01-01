@@ -1,7 +1,7 @@
 package com.offshoot.data.repository
 
 import com.offshoot.analytics.AnalyticsEvents
-import com.offshoot.domain.model.PlantingKind
+import com.offshoot.domain.model.ArrangementStyle
 import com.offshoot.fakes.FakeAnalyticsTracker
 import com.offshoot.fakes.FakeAppClock
 import com.offshoot.fakes.FakeIdGenerator
@@ -75,7 +75,7 @@ class GardenRepositoryTest {
                 repository.createPlanting(
                     spaceId = space.id,
                     name = "Hydrangea Bed",
-                    kind = PlantingKind.PATCH,
+                    arrangementStyle = ArrangementStyle.PATCH,
                     speciesLabel = "Hydrangea macrophylla",
                 )
 
@@ -119,7 +119,7 @@ class GardenRepositoryTest {
             val (repository, photoStorage) = createFixture()
 
             val space = repository.createSpace("Patio")
-            val planting = repository.createPlanting(space.id, "Monstera", PlantingKind.POT)
+            val planting = repository.createPlanting(space.id, "Monstera", ArrangementStyle.POT)
 
             val snap1 = repository.addSnapshot(planting.id, byteArrayOf(1), capturedAt = 100L)
             val snap2 = repository.addSnapshot(planting.id, byteArrayOf(2), capturedAt = 200L)
@@ -145,7 +145,7 @@ class GardenRepositoryTest {
             val (repository) = createFixture()
 
             val space = repository.createSpace("Patio")
-            val planting = repository.createPlanting(space.id, "Fern Corner", PlantingKind.CORNER)
+            val planting = repository.createPlanting(space.id, "Fern Corner", ArrangementStyle.CORNER)
             val snap1 = repository.addSnapshot(planting.id, byteArrayOf(1))
             val snap2 = repository.addSnapshot(planting.id, byteArrayOf(2))
 
@@ -163,8 +163,8 @@ class GardenRepositoryTest {
             val (repository, photoStorage) = createFixture()
 
             val space = repository.createSpace("Backyard")
-            val pot = repository.createPlanting(space.id, "Rosemary", PlantingKind.POT)
-            val patch = repository.createPlanting(space.id, "Lavender", PlantingKind.PATCH)
+            val pot = repository.createPlanting(space.id, "Rosemary", ArrangementStyle.POT)
+            val patch = repository.createPlanting(space.id, "Lavender", ArrangementStyle.PATCH)
 
             val potSnap = repository.addSnapshot(pot.id, byteArrayOf(1, 2))
             val patchSnap = repository.addSnapshot(patch.id, byteArrayOf(3, 4))
@@ -185,7 +185,7 @@ class GardenRepositoryTest {
             val (repository, photoStorage, store) = createFixture()
 
             val space = repository.createSpace("Balcony")
-            val planting = repository.createPlanting(space.id, "Basil", PlantingKind.POT)
+            val planting = repository.createPlanting(space.id, "Basil", ArrangementStyle.POT)
 
             store.failNextSnapshotUpsert = true
             assertFailsWith<IllegalStateException> {

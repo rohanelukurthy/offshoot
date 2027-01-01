@@ -1,6 +1,6 @@
 package com.offshoot.domain.model
 
-enum class PlantingKind {
+enum class ArrangementStyle {
     POT,
     PATCH,
     CORNER,
@@ -17,7 +17,7 @@ data class Planting(
     val id: String,
     val spaceId: String,
     val name: String,
-    val kind: PlantingKind,
+    val arrangementStyle: ArrangementStyle,
     val speciesLabel: String? = null,
     val createdAt: Long,
     val updatedAt: Long,

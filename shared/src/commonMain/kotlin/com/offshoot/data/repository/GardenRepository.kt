@@ -11,8 +11,8 @@ import com.offshoot.data.local.SnapshotEntity
 import com.offshoot.data.local.SpaceDao
 import com.offshoot.data.local.SpaceEntity
 import com.offshoot.data.storage.PhotoStorage
+import com.offshoot.domain.model.ArrangementStyle
 import com.offshoot.domain.model.Planting
-import com.offshoot.domain.model.PlantingKind
 import com.offshoot.domain.model.PlantingSummary
 import com.offshoot.domain.model.Snapshot
 import com.offshoot.domain.model.Space
@@ -127,7 +127,7 @@ class GardenRepository(
     suspend fun createPlanting(
         spaceId: String,
         name: String,
-        kind: PlantingKind,
+        arrangementStyle: ArrangementStyle,
         speciesLabel: String? = null,
     ): Planting {
         val trimmedName = name.trim()
@@ -141,13 +141,13 @@ class GardenRepository(
                 id = idGenerator.nextId(),
                 spaceId = spaceId,
                 name = trimmedName,
-                kind = kind,
+                arrangementStyle = arrangementStyle,
                 speciesLabel = normalizedSpecies,
                 createdAt = now,
                 updatedAt = now,
             )
         plantingDao.upsert(entity)
-        analyticsTracker.trackPlantingCreated(kind = kind)
+        analyticsTracker.trackPlantingCreated(arrangementStyle = arrangementStyle)
         return entity.toDomain()
     }
 
@@ -155,7 +155,7 @@ class GardenRepository(
         plantingId: String,
         spaceId: String,
         name: String,
-        kind: PlantingKind,
+        arrangementStyle: ArrangementStyle,
         speciesLabel: String? = null,
     ) {
         val trimmedName = name.trim()
@@ -168,7 +168,7 @@ class GardenRepository(
             existing.copy(
                 spaceId = spaceId,
                 name = trimmedName,
-                kind = kind,
+                arrangementStyle = arrangementStyle,
                 speciesLabel = normalizedSpecies,
                 updatedAt = clock.nowEpochMillis(),
             ),
@@ -285,7 +285,7 @@ private fun PlantingEntity.toDomain(): Planting =
         id = id,
         spaceId = spaceId,
         name = name,
-        kind = kind,
+        arrangementStyle = arrangementStyle,
         speciesLabel = speciesLabel,
         createdAt = createdAt,
         updatedAt = updatedAt,

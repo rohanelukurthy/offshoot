@@ -1,6 +1,6 @@
 package com.offshoot.analytics
 
-import com.offshoot.domain.model.PlantingKind
+import com.offshoot.domain.model.ArrangementStyle
 
 interface AnalyticsTracker {
     fun track(
@@ -20,10 +20,10 @@ fun AnalyticsTracker.trackSpaceCreated() {
     track(eventName = AnalyticsEvents.SPACE_CREATED)
 }
 
-fun AnalyticsTracker.trackPlantingCreated(kind: PlantingKind) {
+fun AnalyticsTracker.trackPlantingCreated(arrangementStyle: ArrangementStyle) {
     track(
         eventName = AnalyticsEvents.PLANTING_CREATED,
-        properties = mapOf("kind" to kind.name.lowercase()),
+        properties = mapOf("arrangement_style" to arrangementStyle.name.lowercase()),
     )
 }
 

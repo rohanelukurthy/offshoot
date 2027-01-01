@@ -18,7 +18,7 @@ Epic 1 replaces the starter `Items` walking skeleton with the real **Offshoot** 
   - Automatic OS accessibility adaptation (Dynamic Type / font scale, Increase Contrast, Bold Text, Reduce Transparency) **plus** an explicit **`Comfort View`** toggle in Settings.
   - Always-labeled 3-tab monochrome bottom bar: **`Garden`** | **`Snap`** | **`Settings`**.
 - **Core Domain & Local Storage (`:shared`):**
-  - Room 3 entities & DAOs for `Space`, `Planting` (`kind`: `Pot` | `Patch` | `Corner`), and `Snapshot` (UUID primary keys, `createdAt`/`updatedAt` timestamps, `isBaseline` flag, optional note).
+  - Room 3 entities & DAOs for `Space`, `Planting` (`arrangementStyle`: `Pot` | `Patch` | `Corner`), and `Snapshot` (UUID primary keys, `createdAt`/`updatedAt` timestamps, `isBaseline` flag, optional note).
   - Swappable `PhotoStorage` interface saving originals + thumbnails into App Sandbox (`Documents/snapshots/`), plus an optional **"Also save to Photos"** Settings toggle.
   - Swappable `AnalyticsTracker` interface (wired to a debug/no-op implementation in Epic 1 so events are instrumented from day one).
 - **Core Flows (iOS first, then Android mirror):**
@@ -48,7 +48,7 @@ Epic 1 replaces the starter `Items` walking skeleton with the real **Offshoot** 
 
 - **Room 3 Schema (`OffshootDatabase` v2 / fresh dev schema):**
   - `spaces`: `id (UUID)`, `name`, `createdAt`, `updatedAt`
-  - `plantings`: `id (UUID)`, `spaceId (FK -> spaces.id)`, `name`, `kind (POT | PATCH | CORNER)`, `speciesLabel (nullable manual text for now)`, `createdAt`, `updatedAt`
+  - `plantings`: `id (UUID)`, `spaceId (FK -> spaces.id)`, `name`, `arrangementStyle (POT | PATCH | CORNER)`, `speciesLabel (nullable manual text for now)`, `createdAt`, `updatedAt`
   - `snapshots`: `id (UUID)`, `plantingId (FK -> plantings.id)`, `imagePath (relative sandbox path)`, `thumbnailPath`, `note`, `isBaseline`, `capturedAt`, `createdAt`
 - **DataStore Settings:** `comfortViewEnabled: Boolean` (default `false`), `saveToPhotosEnabled: Boolean` (default `false`).
 - **Interfaces (`:shared`):**

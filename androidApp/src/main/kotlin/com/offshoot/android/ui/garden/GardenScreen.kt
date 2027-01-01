@@ -38,7 +38,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.offshoot.domain.model.PlantingKind
+import com.offshoot.domain.model.ArrangementStyle
 import com.offshoot.domain.model.PlantingSummary
 import com.offshoot.presentation.garden.GardenViewModel
 import org.koin.compose.viewmodel.koinViewModel
@@ -128,7 +128,7 @@ fun GardenScreen(viewModel: GardenViewModel = koinViewModel()) {
                                             viewModel.createPlanting(
                                                 spaceId = space.id,
                                                 name = "New Pot",
-                                                kind = PlantingKind.POT,
+                                                arrangementStyle = ArrangementStyle.POT,
                                             )
                                         },
                                     ) {

@@ -3,7 +3,7 @@ package com.offshoot.presentation.garden
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.offshoot.data.repository.GardenRepository
-import com.offshoot.domain.model.PlantingKind
+import com.offshoot.domain.model.ArrangementStyle
 import com.offshoot.domain.model.PlantingSummary
 import com.offshoot.domain.model.Space
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -104,7 +104,7 @@ class GardenViewModel(
     fun createPlanting(
         spaceId: String,
         name: String,
-        kind: PlantingKind,
+        arrangementStyle: ArrangementStyle,
         speciesLabel: String? = null,
     ) {
         viewModelScope.launch {
@@ -112,7 +112,7 @@ class GardenViewModel(
                 gardenRepository.createPlanting(
                     spaceId = spaceId,
                     name = name,
-                    kind = kind,
+                    arrangementStyle = arrangementStyle,
                     speciesLabel = speciesLabel,
                 )
             }.onSuccess {

@@ -115,11 +115,11 @@ struct GardenView: View {
                 AddPlantingSheet(
                     spaces: state.spaces,
                     initialSpaceId: state.selectedSpaceId ?? state.spaces.first?.id ?? ""
-                ) { spaceId, name, kind, species in
+                ) { spaceId, name, arrangementStyle, species in
                     viewModel.createPlanting(
                         spaceId: spaceId,
                         name: name,
-                        kind: kind,
+                        arrangementStyle: arrangementStyle,
                         speciesLabel: species.isEmpty ? nil : species
                     )
                 }
@@ -162,16 +162,16 @@ private struct AddPlantingSheet: View {
     @Environment(\.dismiss) private var dismiss
     @State private var selectedSpaceId: String
     @State private var name = ""
-    @State private var kind: PlantingKind = .pot
+    @State private var arrangementStyle: ArrangementStyle = .pot
     @State private var speciesLabel = ""
 
     let spaces: [Space]
-    let onAdd: (String, String, PlantingKind, String) -> Void
+    let onAdd: (String, String, ArrangementStyle, String) -> Void
 
     init(
         spaces: [Space],
         initialSpaceId: String,
-        onAdd: @escaping (String, String, PlantingKind, String) -> Void
+        onAdd: @escaping (String, String, ArrangementStyle, String) -> Void
     ) {
         self.spaces = spaces
         _selectedSpaceId = State(initialValue: initialSpaceId)
@@ -187,10 +187,10 @@ private struct AddPlantingSheet: View {
                     }
                 }
                 TextField("Planting name", text: $name)
-                Picker("Kind", selection: $kind) {
-                    Text("Pot").tag(PlantingKind.pot)
-                    Text("Patch").tag(PlantingKind.patch)
-                    Text("Corner").tag(PlantingKind.corner)
+                Picker("Arrangement", selection: $arrangementStyle) {
+                    Text("Pot").tag(ArrangementStyle.pot)
+                    Text("Patch").tag(ArrangementStyle.patch)
+                    Text("Corner").tag(ArrangementStyle.corner)
                 }
                 TextField("Species (optional)", text: $speciesLabel)
             }
@@ -202,7 +202,7 @@ private struct AddPlantingSheet: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Add") {
-                        onAdd(selectedSpaceId, name, kind, speciesLabel)
+                        onAdd(selectedSpaceId, name, arrangementStyle, speciesLabel)
                         dismiss()
                     }
                     .disabled(

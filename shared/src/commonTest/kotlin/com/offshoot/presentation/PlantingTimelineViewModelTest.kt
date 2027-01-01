@@ -1,7 +1,7 @@
 package com.offshoot.presentation
 
 import com.offshoot.data.repository.GardenRepository
-import com.offshoot.domain.model.PlantingKind
+import com.offshoot.domain.model.ArrangementStyle
 import com.offshoot.fakes.FakeAnalyticsTracker
 import com.offshoot.fakes.FakeAppClock
 import com.offshoot.fakes.FakeIdGenerator
@@ -51,7 +51,7 @@ class PlantingTimelineViewModelTest {
                     idGenerator = FakeIdGenerator(),
                 )
             val space = repository.createSpace("Kitchen Sill")
-            val planting = repository.createPlanting(space.id, "Pothos", PlantingKind.POT)
+            val planting = repository.createPlanting(space.id, "Pothos", ArrangementStyle.POT)
 
             val viewModel =
                 PlantingTimelineViewModel(

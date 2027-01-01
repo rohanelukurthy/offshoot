@@ -3,8 +3,8 @@ package com.offshoot.presentation.timeline
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.offshoot.data.repository.GardenRepository
+import com.offshoot.domain.model.ArrangementStyle
 import com.offshoot.domain.model.Planting
-import com.offshoot.domain.model.PlantingKind
 import com.offshoot.domain.model.Snapshot
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -119,7 +119,7 @@ class PlantingTimelineViewModel(
     fun updatePlanting(
         spaceId: String,
         name: String,
-        kind: PlantingKind,
+        arrangementStyle: ArrangementStyle,
         speciesLabel: String? = null,
     ) {
         viewModelScope.launch {
@@ -128,7 +128,7 @@ class PlantingTimelineViewModel(
                     plantingId = plantingId,
                     spaceId = spaceId,
                     name = name,
-                    kind = kind,
+                    arrangementStyle = arrangementStyle,
                     speciesLabel = speciesLabel,
                 )
             }.onSuccess {

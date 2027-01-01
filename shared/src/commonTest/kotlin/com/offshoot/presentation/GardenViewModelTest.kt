@@ -1,7 +1,7 @@
 package com.offshoot.presentation
 
 import com.offshoot.data.repository.GardenRepository
-import com.offshoot.domain.model.PlantingKind
+import com.offshoot.domain.model.ArrangementStyle
 import com.offshoot.fakes.FakeAnalyticsTracker
 import com.offshoot.fakes.FakeAppClock
 import com.offshoot.fakes.FakeIdGenerator
@@ -66,8 +66,8 @@ class GardenViewModelTest {
             val livingRoom = spaces[0]
             val porch = spaces[1]
 
-            viewModel.createPlanting(livingRoom.id, "Fiddle Leaf Fig", PlantingKind.POT)
-            viewModel.createPlanting(porch.id, "Front Flower Bed", PlantingKind.PATCH)
+            viewModel.createPlanting(livingRoom.id, "Fiddle Leaf Fig", ArrangementStyle.POT)
+            viewModel.createPlanting(porch.id, "Front Flower Bed", ArrangementStyle.PATCH)
             advanceUntilIdle()
 
             assertFalse(viewModel.uiState.value.isLoading)
