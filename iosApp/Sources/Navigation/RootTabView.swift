@@ -3,9 +3,9 @@ import SwiftUI
 struct RootTabView: View {
     var body: some View {
         TabView {
-            Tab("Items", systemImage: "checklist") {
+            Tab("Garden", systemImage: "leaf") {
                 NavigationStack {
-                    ItemsView()
+                    GardenView()
                 }
             }
 

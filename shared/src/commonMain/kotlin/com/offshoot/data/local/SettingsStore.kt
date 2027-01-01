@@ -15,7 +15,9 @@ const val SETTINGS_DATASTORE_FILE = "offshoot_settings.preferences_pb"
 interface SettingsRepository {
     fun observeSettings(): Flow<AppSettings>
 
-    suspend fun setShowCompletedItems(enabled: Boolean)
+    suspend fun setComfortViewEnabled(enabled: Boolean)
+
+    suspend fun setSaveToPhotosEnabled(enabled: Boolean)
 }
 
 class DataStoreSettingsRepository(
@@ -24,18 +26,26 @@ class DataStoreSettingsRepository(
     override fun observeSettings(): Flow<AppSettings> =
         dataStore.data.map { prefs ->
             AppSettings(
-                showCompletedItems = prefs[KEY_SHOW_COMPLETED] ?: true,
+                comfortViewEnabled = prefs[KEY_COMFORT_VIEW_ENABLED] ?: false,
+                saveToPhotosEnabled = prefs[KEY_SAVE_TO_PHOTOS_ENABLED] ?: false,
             )
         }
 
-    override suspend fun setShowCompletedItems(enabled: Boolean) {
+    override suspend fun setComfortViewEnabled(enabled: Boolean) {
         dataStore.edit { prefs ->
-            prefs[KEY_SHOW_COMPLETED] = enabled
+            prefs[KEY_COMFORT_VIEW_ENABLED] = enabled
+        }
+    }
+
+    override suspend fun setSaveToPhotosEnabled(enabled: Boolean) {
+        dataStore.edit { prefs ->
+            prefs[KEY_SAVE_TO_PHOTOS_ENABLED] = enabled
         }
     }
 
     private companion object {
-        val KEY_SHOW_COMPLETED = booleanPreferencesKey("show_completed_items")
+        val KEY_COMFORT_VIEW_ENABLED = booleanPreferencesKey("comfort_view_enabled")
+        val KEY_SAVE_TO_PHOTOS_ENABLED = booleanPreferencesKey("save_to_photos_enabled")
     }
 }
 

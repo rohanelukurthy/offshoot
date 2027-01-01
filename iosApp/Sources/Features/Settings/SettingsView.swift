@@ -9,14 +9,21 @@ struct SettingsView: View {
             Form {
                 Section {
                     Toggle(
-                        "Show completed items",
+                        "Comfort View",
                         isOn: Binding(
-                            get: { state.showCompletedItems },
-                            set: { viewModel.setShowCompletedItems(enabled: $0) }
+                            get: { state.comfortViewEnabled },
+                            set: { viewModel.setComfortViewEnabled(enabled: $0) }
+                        )
+                    )
+                    Toggle(
+                        "Also save to Photos",
+                        isOn: Binding(
+                            get: { state.saveToPhotosEnabled },
+                            set: { viewModel.setSaveToPhotosEnabled(enabled: $0) }
                         )
                     )
                 } header: {
-                    Text("Display")
+                    Text("Preferences")
                 } footer: {
                     Text("Persisted across launches via shared KMP DataStore.")
                 }
