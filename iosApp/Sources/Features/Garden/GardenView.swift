@@ -13,9 +13,12 @@ struct GardenView: View {
                     ProgressView()
                 } else if state.spaces.isEmpty {
                     ContentUnavailableView(
-                        "Your Garden Awaits",
-                        systemImage: "leaf",
-                        description: Text("Add a Space to start organizing your pots, patches, and corners.")
+                        state.errorMessage == nil ? "Your Garden Awaits" : "Couldn't Load Garden",
+                        systemImage: state.errorMessage == nil ? "leaf" : "exclamationmark.triangle",
+                        description: Text(
+                            state.errorMessage
+                                ?? "Add a Space to start organizing your pots, patches, and corners."
+                        )
                     )
                 } else {
                     List {

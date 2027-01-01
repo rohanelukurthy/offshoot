@@ -9,6 +9,7 @@ import com.offshoot.domain.model.Space
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -48,6 +49,13 @@ class GardenViewModel(
                 plantings = visiblePlantings,
                 isLoading = false,
                 errorMessage = error,
+            )
+        }.catch { throwable ->
+            emit(
+                GardenUiState(
+                    isLoading = false,
+                    errorMessage = throwable.message ?: "Unable to load your garden.",
+                ),
             )
         }.stateIn(
             scope = viewModelScope,

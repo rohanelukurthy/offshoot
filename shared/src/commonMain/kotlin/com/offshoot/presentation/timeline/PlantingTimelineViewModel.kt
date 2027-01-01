@@ -9,6 +9,7 @@ import com.offshoot.domain.model.Snapshot
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -50,6 +51,13 @@ class PlantingTimelineViewModel(
                 isLoading = false,
                 isSavingSnapshot = saving,
                 errorMessage = error,
+            )
+        }.catch { throwable ->
+            emit(
+                PlantingTimelineUiState(
+                    isLoading = false,
+                    errorMessage = throwable.message ?: "Unable to load timeline.",
+                ),
             )
         }.stateIn(
             scope = viewModelScope,
