@@ -22,6 +22,10 @@
     <string>$(CURRENT_PROJECT_VERSION)</string>
     <key>UILaunchScreen</key>
     <dict/>
+    <key>NSCameraUsageDescription</key>
+    <string>Offshoot uses your camera to capture plant growth snapshots.</string>
+    <key>NSPhotoLibraryAddUsageDescription</key>
+    <string>Offshoot can optionally save a copy of your plant snapshots to your Photos library.</string>
     <key>OffshootApiBaseUrl</key>
     <string>$(API_BASE_URL)</string>
     <key>OffshootEnvironmentName</key>

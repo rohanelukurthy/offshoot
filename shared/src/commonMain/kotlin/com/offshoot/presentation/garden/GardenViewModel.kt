@@ -131,6 +131,29 @@ class GardenViewModel(
         }
     }
 
+    fun createSpaceAndPlanting(
+        spaceName: String,
+        plantingName: String,
+        arrangementStyle: ArrangementStyle,
+        speciesLabel: String? = null,
+    ) {
+        viewModelScope.launch {
+            runCatching {
+                val space = gardenRepository.createSpace(spaceName)
+                gardenRepository.createPlanting(
+                    spaceId = space.id,
+                    name = plantingName,
+                    arrangementStyle = arrangementStyle,
+                    speciesLabel = speciesLabel,
+                )
+            }.onSuccess {
+                errorMessage.value = null
+            }.onFailure { error ->
+                errorMessage.value = error.message ?: "Unable to add planting."
+            }
+        }
+    }
+
     fun deletePlanting(plantingId: String) {
         viewModelScope.launch {
             runCatching {

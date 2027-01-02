@@ -121,4 +121,41 @@ class GardenViewModelTest {
 
             collectJob.cancel()
         }
+
+    @Test
+    fun createsSpaceAndPlantingAtomicallyForFirstTimeOnboarding() =
+        runTest(testDispatcher) {
+            val store = InMemoryGardenStore()
+            val repository =
+                GardenRepository(
+                    spaceDao = store.spaceDao,
+                    plantingDao = store.plantingDao,
+                    snapshotDao = store.snapshotDao,
+                    photoStorage = FakePhotoStorage(),
+                    analyticsTracker = FakeAnalyticsTracker(),
+                    clock = FakeAppClock(),
+                    idGenerator = FakeIdGenerator(),
+                )
+            val viewModel = GardenViewModel(repository)
+
+            val collectJob = launch { viewModel.uiState.collect {} }
+            advanceUntilIdle()
+
+            viewModel.createSpaceAndPlanting(
+                spaceName = "Sunroom",
+                plantingName = "Desk Monstera",
+                arrangementStyle = ArrangementStyle.POT,
+                speciesLabel = "Monstera deliciosa",
+            )
+            advanceUntilIdle()
+
+            val state = viewModel.uiState.value
+            val createdPlanting = state.plantings.first().planting
+            assertEquals(1, state.spaces.size)
+            assertEquals("Sunroom", state.spaces.first().name)
+            assertEquals(1, state.plantings.size)
+            assertEquals("Desk Monstera", createdPlanting.name)
+
+            collectJob.cancel()
+        }
 }
